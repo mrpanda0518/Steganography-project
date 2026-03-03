@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encode - Steganography</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔒 Encode a Secret</h1>
+        <a href="{{ url_for('index') }}" class="back-link">← Back</a>
+
+        <form id="encode-form">
+            <div class="form-group">
+                <label for="cover_image">Cover Image:</label>
+                <input type="file" id="cover_image" name="cover_image" accept="image/*" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password (min. 4 characters):</label>
+                <input type="password" id="password" name="password" required minlength="4">
+            </div>
+
+            <div class="form-group">
+                <label>Data Type:</label>
+                <select id="file_type" name="file_type">
+                    <option value="text">Text</option>
+                    <option value="file">File</option>
+                </select>
+            </div>
+
+            <div id="text-input" class="form-group">
+                <label for="text_content">Secret Text:</label>
+                <textarea id="text_content" name="text_content" rows="4"></textarea>
+            </div>
+
+            <div id="file-input" class="form-group" style="display: none;">
+                <label for="data_file">Secret File:</label>
+                <input type="file" id="data_file" name="data_file">
+            </div>
+
+            <div id="capacity-info" class="capacity-info"></div>
+
+            <button type="submit" class="btn">Encode</button>
+        </form>
+
+        <div id="result" class="result"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decode - Steganography</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🔓 Decode a Secret</h1>
+        <a href="{{ url_for('index') }}" class="back-link">← Back</a>
+
+        <form id="decode-form">
+            <div class="form-group">
+                <label for="transformed_image">Image with Hidden Data:</label>
+                <input type="file" id="transformed_image" name="transformed_image" accept="image/*" required>
+            </div>
+
+            <div class="form-group">
+                <label for="random_key">Random Key (provided during encoding):</label>
+                <input type="text" id="random_key" name="random_key" placeholder="Paste the key here" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+
+            <button type="submit" class="btn">Decode</button>
+        </form>
+
+        <div id="result" class="result"></div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

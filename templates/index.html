@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steganography App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🖼️ Image Steganography</h1>
+        <p>Hide secret messages or files inside images securely.</p>
+        <div class="button-group">
+            <a href="{{ url_for('encode') }}" class="btn">Encode a Message</a>
+            <a href="{{ url_for('decode') }}" class="btn">Decode a Message</a>
+        </div>
+    </div>
+</body>
+</html>
